@@ -1,0 +1,124 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{site/template :: main(~{::main})}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Home</title>
+</head>
+
+<body>
+	<main role="main" th:fragment="content">
+		<div class="mt-14 pt-5">
+			<div class="md:container">
+				<div class="p-4 pt-6 flex justify-between align-middle">
+					<h1 class="text-default text-2xl py-1 ps-5 font-semibold">Department Information</h1>
+					<div class="flex justify-around align-middle">
+						<div class="pr-4">
+							<label for="table-search" class="sr-only">Search</label>
+							<form th:action="@{/admin/department/search}" method="GET" class="relative">
+								<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+									<svg class="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true"
+										fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd"
+											d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+											clip-rule="evenodd"></path>
+									</svg>
+								</div>
+								<input type="text" id="keyword" name="keyword"
+									class="block p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-64 bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+									placeholder="Search for departments">
+							</form>
+						</div>
+						<div class="h-full">
+							<a th:href="@{/admin/add-department}"
+								class="h-full btn text-white bg-sky-500 hover:bg-sky-400 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm px-5 text-center inline-flex items-center mr-2">
+								<i class='bx bx-plus bx-sm'></i>
+								<p>Add Department</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="p-4 ml-4 mr-2">
+					<div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+						<div class="flex items-center justify-between px-4 py-4 bg-white border-b border-neutral-400">
+							<div>
+								<h2 class="text-default font-semibold">Department List</h2>
+							</div>
+							<div>
+								<button id="dropdownActionButton" data-dropdown-toggle="dropdownAction"
+									class="text-default font-semibold inline-flex items-center bg-slate-300 border border-gray-300 focus:outline-none hover:bg-slate-200 focus:ring-4 focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-1.5"
+									type="button">
+									<span class="sr-only">Action button</span>
+									Action
+									<i class='bx bx-chevron-down bx-sm'></i>
+								</button>
+								<!-- Dropdown menu -->
+								<div id="dropdownAction"
+									class="z-10 hidden ring ring-gray-100 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 ">
+									<div class="py-1">
+										<a href="#" id="deleteBtn"
+											class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Delete
+											Department</a>
+									</div>
+								</div>
+							</div>
+
+						</div>
+						<table class="w-full text-sm text-left text-default bg-white">
+							<thead class="text-sm font-semibold text-default uppercase border-b border-gray-700 bg-white">
+								<tr class="text-center">
+									<th scope="col" class="p-4">
+										<div class="flex items-center">
+											<input id="checkbox-all" type="checkbox"
+												class="w-4 h-4 text-blue-600 bg-white border-gray-600 rounded focus:ring-blue-500 ring-offset-gray-800 focus:ring-offset-gray-800 focus:ring ">
+											<label for="checkbox-all-search" class="sr-only">checkbox</label>
+										</div>
+									</th>
+									<th scope="col" class="px-6 py-3 text-left">
+										Department Name
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Head of Department
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Total Employees
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Assigned Projects
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Action
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="d : ${departments}"
+									class="text-center h-16	last:border-b-0 bg-white border-b border-gray-700 hover:bg-gray-200">
+									<td class="w-4 p-4">
+										<div class="flex items-center">
+											<input id="checkbox" type="checkbox"  th:value="${d.id}"
+												class="w-4 h-4 text-blue-600 bg-white border-gray-600 rounded focus:ring-blue-500 ring-offset-gray-800 focus:ring-offset-gray-800 focus:ring ">
+											<label for="checkbox" class="sr-only">checkbox</label>
+										</div>
+									</td>
+									<td th:text="${d.departmentName}" class="text-left font-semibold px-6 py-4"></td>
+									<td th:text="${d.headOfDepartment}" class="px-6 py-4"></td>
+									<td th:text="${d.totalEmployees}" class="px-6 py-4"></td>
+									<td th:text="${d.assignedProjects}" class="text-centerpx-6 py-4"></td>
+									<td th:value="${d.id}" class="px-6 py-4">
+										<a th:href="@{/admin/edit-department(id=${d.id})}" th:value="${d.id}" href="#" type="button"
+											class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script th:src="@{/resources/js/department.js}"></script>
+	</main>
+</body>
+
+</html>

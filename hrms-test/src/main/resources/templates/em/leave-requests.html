@@ -1,0 +1,93 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{site/template :: main(~{::main})}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Home</title>
+</head>
+
+<body>
+	<main role="main" th:fragment="content">
+		<div class="mt-14 pt-5">
+			<div class="md:container">
+				<div class="p-4 pt-6 flex justify-between align-middle">
+					<h1 class="text-default text-2xl py-1 ps-5 font-semibold">Leave Request Information</h1>
+					<div class="flex justify-around align-middle">
+						<div class="pr-4">
+							<label for="table-search" class="sr-only">Search</label>
+							<form th:action="@{/em/leave-request}" method="GET" class="relative">
+								<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+									<svg class="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true"
+										fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd"
+											d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+											clip-rule="evenodd"></path>
+									</svg>
+								</div>
+								<input type="text" id="keyword" name="keyword"
+									class="block p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-64 bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+									placeholder="Search for leave">
+							</form>
+						</div>
+						<a th:href="@{/em/create-leaveRequest}"
+							class="btn text-white bg-sky-500 hover:bg-sky-400 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm px-5 text-center inline-flex items-center mr-2">
+							<i class='bx bx-plus bx-sm'></i>
+							<p>Request Leave</p>
+						</a>
+					</div>
+				</div>
+				<div class="p-4 ml-4 mr-2">
+					<div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+						<div class="flex items-center justify-between px-4 py-4 bg-white border-b border-neutral-400">
+							<div>
+								<h2 class="text-default text-lg font-semibold">Leave Request List</h2>
+							</div>
+						</div>
+						<div class="bg-white">
+							<div th:if="${#lists.size(leaveRequests) > 0}" th:each="leave : ${leaveRequests}"
+								class="last:border-b-0 border-b border-gray-700">
+								<a th:href="@{/em/leave-request-form(id=${leave.id})}"
+									class="block cursor-pointer px-6 py-5 text-system hover:bg-sky-700 hover:text-white ">
+									<div class="flex justify-around">
+										<div class="flex w-full mr-4">
+											<img th:src="${#strings.isEmpty(imageUrl) ? '/resources/img/user.png' : imageUrl}"
+												class="mt-2 mr-4 bg-gray-200 w-8 h-8 rounded-full ring ring-blue-300"
+												alt="profile image">
+											<div>
+												<h1 class="font-semibold"><span
+														th:text="${leave.account.firstName + ' ' + leave.account.lastName}"></span>
+													- <span th:text="${leave.leaveTitle}"></span></h1>
+												<p class="text-sm" th:text="${leave.reasonForLeave}"></p>
+											</div>
+										</div>
+										<div class="flex justify-center pr-20 items-center">
+											<div th:if="${leave.status == 'Pending'}"
+												class="h-2.5 w-2.5 rounded-full bg-yellow-500 mr-2"></div>
+											<div th:if="${leave.status == 'Approved'}"
+												class="h-2.5 w-2.5 rounded-full bg-green-500 mr-2"></div>
+											<div th:if="${leave.status == 'Rejected'}"
+												class="h-2.5 w-2.5 rounded-full bg-red-500 mr-2"></div> <span
+												th:text="${leave.status}"></span>
+										</div>
+										<div class="w-10 flex">
+											<i class='m-auto bx bx-log-in bx-rotate-180 bx-sm'></i>
+										</div>
+									</div>
+								</a>
+							</div>
+							<div th:unless="${#lists.size(leaveRequests) > 0}" class="flex justify-center items-center">
+								<div class="py-4">
+									<h3 class="font-semibold">No Leave Requests</h3>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.6/datepicker.min.js"></script>
+	</main>
+</body>
+
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{site/template :: main(~{::main})}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Home</title>
+</head>
+
+<body>
+	<main role="main" th:fragment="content">
+		<div class="mt-14">
+			<div class="p-4 bg-slate-300">
+				<h1 class="text-default text-2xl py-2 ps-5 font-semibold">Add Employee Information</h1>
+			</div>
+			<div class="md:container px-10 p-4">
+				<form th:action="@{/admin/update-employee}" method="post">
+					<div th:object="${account}">
+						<div class="hidden col-3 form-group mt-1 mb-1">
+							<span>ID</span>
+							<input readonly name="accountId" th:field="*{id}" class="form-control " />
+						</div>
+						<h1 class="text-default text-lg my-3">Account Information</h1>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" id="firstName" autocomplete="off" th:field="*{firstName}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="firstName"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">First
+									name</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" name="lastName" id="lastName" autocomplete="off"
+									th:field="*{lastName}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="lastName"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Last
+									name</label>
+							</div>
+						</div>
+						<div class="relative z-0 w-full mb-6 group">
+							<input type="email" name="email" id="email" autocomplete="off" th:field="*{email}"
+								class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+								placeholder=" " required />
+							<label for="email"
+								class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email
+								address</label>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="password" name="password" id="password" autocomplete="off"
+									th:field="*{password}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none  focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " />
+								<label for="password"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Password</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="role" name="role" th:field="*{role}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="" selected>Employee Account's Role</option>
+									<option sec:authorize="hasAnyRole('HR','ADMIN')" th:selected="${role == 'EMPLOYEE'}"
+										th:text="'Employee'" th:value="'EMPLOYEE'">Employee</option>
+									<option sec:authorize="hasAnyRole('ADMIN')" th:selected="${role == 'HR'}"
+										th:text="'HR'" th:value="'HR'">HR</option>
+									<option sec:authorize="hasAnyRole('ADMIN')" th:selected="${role == 'ADMIN'}"
+										th:text="'Admin'" th:value="'ADMIN'">Admin</option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<div th:object="${privateInfo}">
+						<h1 class="text-default text-lg my-3">Personal Information</h1>
+						<div class="relative z-0 w-full mb-6 group">
+							<input type="text" name="address" id="address" autocomplete="off" th:field="*{address}"
+								class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+								placeholder=" " required>
+							<label for="address"
+								class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Address</label>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="tel" pattern="[0-9]{11}" name="phoneNo" id="phoneNo" size="11"
+									autocomplete="off" th:field="*{phoneNo}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="phoneNo"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Phone
+									number (09950030020)</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" name="nationalId" id="nationalId" autocomplete="off"
+									th:field="*{nationalId}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none  focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="nationalId"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">National
+									ID (12/KaMaYa(N)043021)</label>
+							</div>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="nationality" th:field="*{nationality}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 mt-2 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="" selected>Nationality</option>
+								</select>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="gender" name="gender" th:field="*{gender}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 mt-2 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="" selected>Gender</option>
+									<option th:selected="${maritalStatus == 'Male'}" th:text="'Male'" th:value="'Male'">
+									</option>
+									<option th:selected="${maritalStatus == 'Female'}" th:text="'Female'"
+										th:value="'Female'">Female</option>
+									<option th:selected="${maritalStatus == 'Other'}" th:text="'Other'"
+										th:value="'Other'">Other</option>
+								</select>
+							</div>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<div class="relative h-full">
+									<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+										<svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor"
+											viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd"
+												d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+												clip-rule="evenodd"></path>
+										</svg>
+									</div>
+									<input id="dateOfBirth" name="dateOfBirth" th:field="*{dateOfBirth}"
+										autocomplete="off" datepicker datepicker-autohide type="text"
+										datepicker-format="dd/mm/yyyy" required
+										class="h-full bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-300 text-gray-900 text-sm focus:ring-0 block w-full pl-10 p-2.5  "
+										placeholder="Select Date of Birth">
+								</div>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" name="placeOfBirth" id="placeOfBirth" autocomplete="off"
+									th:field="*{placeOfBirth}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="placeOfBirth"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Place
+									of Birth</label>
+							</div>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="maritalStatus" name="maritalStatus" th:field="*{maritalStatus}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="">Marital Status</option>
+									<option th:selected="${maritalStatus == 'Single'}" th:text="'Single'"
+										th:value="'Single'"></option>
+									<option th:selected="${maritalStatus == 'Married'}" th:text="'Married'"
+										th:value="'Married'">Married</option>
+									<option th:selected="${maritalStatus == 'Divoured'}" th:text="'Divoured'"
+										th:value="'Divoured'">Divoured</option>
+									<option th:selected="${maritalStatus == 'Other'}" th:text="'Other'"
+										th:value="'Other'">Other</option>
+								</select>
+							</div>
+							<div class="relative z-0 w-full mb-6 group" id="noc_group">
+								<input type="number" name="numberOfChildren" id="numberOfChildren" autocomplete="off"
+									th:field="*{numberOfChildren}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " />
+								<label for="numberOfChildren"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Number
+									of Children</label>
+							</div>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" name="emergencyContactName" id="emergencyContactName"
+									autocomplete="off" th:field="*{emergencyContactName}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="emergencyContactName"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Emergency
+									Contact Name</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="tel" pattern="[0-9]{11}" name="emergencyContactPhoneNo"
+									id="emergencyContactPhoneNo" autocomplete="off"
+									th:field="*{emergencyContactPhoneNo}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="emergencyContactPhoneNo"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Emergency
+									Contact Phone Number
+									(09950030020)</label>
+							</div>
+						</div>
+						<h1 class="text-default text-lg my-3">Education Information</h1>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="certificateLevel" th:field="*{certificateLevel}" name="certificateLevel"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="">Certification Level</option>
+									<option th:selected="${certificateLevel == 'High School'}" th:text="'High School'"
+										th:value="'High School'"></option>
+									<option th:selected="${certificateLevel == 'Diploma'}" th:text="'Diploma'"
+										th:value="'Diploma'"></option>
+									<option th:selected="${certificateLevel == 'Bachelor'}" th:text="'Bachelor'"
+										th:value="'Bachelor'"></option>
+									<option th:selected="${certificateLevel == 'Master'}" th:text="'Master'"
+										th:value="'Master'"></option>
+									<option th:selected="${certificateLevel == 'Ph.D'}" th:text="'Ph.D'"
+										th:value="Ph.D">
+									</option>
+									<option th:selected="${certificateLevel == 'Other'}" th:text="'Other'"
+										th:value="'Other'"></option>
+								</select>
+							</div>
+							<div class="relative z-0 w-full mb-6 group" id="fos_group">
+								<input type="text" name="fieldOfStudy" id="fieldOfStudy" th:field="*{fieldOfStudy}"
+									autocomplete="off"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " />
+								<label for="fieldOfStudy"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Field
+									of Study</label>
+							</div>
+						</div>
+						<div class="relative z-0 w-full mb-6 group">
+							<input type="text" name="schoolName" id="schoolName" autocomplete="off"
+								th:field="*{schoolName}"
+								class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+								placeholder=" " required />
+							<label for="schoolName"
+								class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">School
+								Name</label>
+						</div>
+					</div>
+					<div th:object="${jobProfileInfo}">
+						<h1 class="text-default text-lg my-3">Job Information</h1>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="text" name="jobTitle" id="jobTitle" autocomplete="off"
+									th:field="*{jobTitle}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="jobTitle"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+									Job Title</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="number" name="salary" id="salary" autocomplete="off" th:field="*{salary}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="salary"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+									Salary</label>
+							</div>
+						</div>
+						<div class="relative z-0 w-full mb-6 group">
+							<select id="department" name="department"
+								class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+								<option value="" selected>Choose Department</option>
+								<option th:each="dep : ${departments}" th:text="${dep.departmentName + ' Department'}"
+									th:value="${dep.id}" th:selected="${account.department != null && dep.id == account.department.id}">
+								</option>
+							</select>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="email" name="workEmail" id="workEmail" autocomplete="off"
+									th:field="*{workEmail}"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required>
+								<label for="workEmail"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+									Work Email Address</label>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<input type="tel" pattern="[0-9]{11}" name="workPhoneNo" id="workPhoneNo" size="11"
+									th:field="*{workPhoneNo}" autocomplete="off"
+									class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+									placeholder=" " required />
+								<label for="workPhoneNo"
+									class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+									Work Phone
+									number (09950030020)</label>
+							</div>
+						</div>
+					</div>
+
+
+					<div th:object="${contractInfo}">
+						<h1 class="text-default text-lg my-3">Contract Information</h1>
+						<div class="relative z-0 w-full mb-6 group">
+							<select id="contractType" name="contractType" th:field="*{contractType}"
+								class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+								<option value="" selected>Contract Type</option>
+								<option th:selected="${contractType == 'Part-Time'}" th:text="'Part-Time'"
+									th:value="'Part-Time'">Part-Time</option>
+								<option th:selected="${contractType == 'Full-Time'}" th:text="'Full-Time'"
+									th:value="'Full-Time'">Full-Time</option>
+								<option th:selected="${contractType == 'Temporary'}" th:text="'Temporary'"
+									th:value="'Temporary'">Temporary</option>
+								<option th:selected="${contractType == 'Freelance'}" th:text="'Freelance'"
+									th:value="'Freelance'">Freelance</option>
+							</select>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<div class="relative h-full">
+									<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+										<svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor"
+											viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd"
+												d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+												clip-rule="evenodd"></path>
+										</svg>
+									</div>
+									<input id="hiredDate" name="hiredDate" th:field="*{hiredDate}" autocomplete="off"
+										datepicker datepicker-autohide type="text" datepicker-format="dd/mm/yyyy"
+										required
+										class="h-full bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-300 text-gray-900 text-sm focus:ring-0 block w-full pl-10 p-2.5  "
+										placeholder="Select Start Date of Working">
+								</div>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<div class="relative h-full">
+									<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+										<svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor"
+											viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+											<path fill-rule="evenodd"
+												d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+												clip-rule="evenodd"></path>
+										</svg>
+									</div>
+									<input id="terminatedDate" name="terminatedDate" th:field="*{terminatedDate}"
+										autocomplete="off" datepicker datepicker-autohide type="text"
+										datepicker-format="dd/mm/yyyy" required
+										class="h-full bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-300 text-gray-900 text-sm focus:ring-0 block w-full pl-10 p-2.5  "
+										placeholder="Select End Date of Working">
+								</div>
+							</div>
+						</div>
+						<div class="grid md:grid-cols-2 md:gap-6">
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="workingType" name="workingType" th:field="*{workingType}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="" selected>Working Type</option>
+									<option th:selected="${workingType == 'Remote'}" th:text="'Remote'"
+										th:value="'Remote'">Remote</option>
+									<option th:selected="${workingType == 'On-site'}" th:text="'On-site'"
+										th:value="'On-site'">On-site</option>
+									<option th:selected="${workingType == 'Hybrid'}" th:text="'Hybrid'"
+										th:value="'Hybrid'">Hybrid</option>
+								</select>
+							</div>
+							<div class="relative z-0 w-full mb-6 group">
+								<select id="contractDurationType" name="contractDurationType"
+									th:field="*{contractDurationType}"
+									class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+									<option value="" selected>Contract Duration Type</option>
+									<option th:selected="${contractDurationType == 'Monthly'}" th:text="'Monthly'"
+										th:value="'Monthly'">Monthly</option>
+									<option th:selected="${contractDurationType == 'Yearly'}" th:text="'Yearly'"
+										th:value="'Yearly'">Yearly</option>
+									<option th:selected="${contractDurationType == 'Seasonal'}" th:text="'Seasonal'"
+										th:value="'Seasonal'">Seasonal</option>
+									<option th:selected="${contractDurationType == 'Other'}" th:text="'Other'"
+										th:value="'Other'">Other</option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<div class="flex justify-end">
+						<button type="submit"
+							class="text-white mt-5 bg-system hover:bg-sky-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">Edit
+							Employee</button>
+					</div>
+				</form>
+			</div>
+
+		</div>
+		<script th:inline="javascript">
+			/*<![CDATA[*/
+			var nationality = /*[[${privateInfo.nationality}]]*/ 'default';
+			console.log("Nationality: ", nationality);
+  /*]]>*/
+		</script>
+		<script th:inline="javascript" th:src="@{/resources/js/add-employee.js}"></script>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.6/datepicker.min.js"></script>
+
+	</main>
+
+</body>
+
+</html>

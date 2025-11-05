@@ -1,0 +1,188 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{site/template :: main(~{::main})}">
+
+<head>
+	<meta charset="UTF-8">
+</head>
+
+<body>
+	<main role="main" th:fragment="content">
+		<div class="mt-14 pt-5">
+			<div class="md:container">
+				<div class="p-4 pt-6 flex justify-between align-middle">
+					<h1 class="text-default text-2xl py-1 ps-5 font-semibold">Employee Information</h1>
+					<div class="flex justify-around align-middle">
+						<div class="pr-4">
+							<label for="table-search" class="sr-only">Search</label>
+							<form th:action="@{/admin/employee}" method="GET" class="relative">
+								<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+									<svg class="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true"
+										fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd"
+											d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+											clip-rule="evenodd"></path>
+									</svg>
+								</div>
+								<input type="text" id="table-search-users" name="keyword"
+									class="block p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-64 bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+									placeholder="Search for users">
+							</form>
+						</div>
+						<a th:href="@{/admin/add-employee}"
+							class="btn text-white bg-sky-500 hover:bg-sky-400 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm px-5 text-center inline-flex items-center mr-2">
+							<i class='bx bx-plus bx-sm'></i>
+							<p>Add Employee</p>
+						</a>
+					</div>
+				</div>
+				<div class="p-4 ml-4 mr-2">
+					<div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+						<div class="flex items-center justify-between px-4 py-4 bg-white border-b border-neutral-400">
+							<div class="pl-1">
+								<h2 class="text-default font-semibold">Employee List</h2>
+							</div>
+							<div>
+								<button id="dropdownActionButton" data-dropdown-toggle="dropdownAction"
+									class="text-default font-semibold inline-flex items-center bg-slate-300 border border-gray-300 focus:outline-none hover:bg-slate-200 focus:ring-4 focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-1.5"
+									type="button">
+									<span class="sr-only">Action button</span>
+									Action
+									<i class='bx bx-chevron-down bx-sm'></i>
+								</button>
+								<!-- Dropdown menu -->
+								<div id="dropdownAction"
+									class="z-10 hidden ring ring-gray-100 bg-white divide-y divide-gray-100 rounded-lg shadow w-44 ">
+									<div class="py-1">
+										<a href="#" id="deleteBtn"
+											class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Delete
+											Users</a>
+									</div>
+								</div>
+							</div>
+
+						</div>
+						<table class="w-full text-sm text-left text-default bg-white">
+							<thead class="text-xs text-default uppercase border-b border-neutral-400 bg-white">
+								<tr>
+									<th scope="col" class="p-4">
+										<div class="flex items-center">
+											<input id="checkbox-all" type="checkbox"
+												class="w-4 h-4 text-blue-600 bg-white border-gray-600 rounded focus:ring-blue-500 ring-offset-gray-800 focus:ring-offset-gray-800 focus:ring ">
+											<label for="checkbox-all-search" class="sr-only">checkbox</label>
+										</div>
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Name
+									</th>
+									<th scope="col" class="px-6 py-3">
+										Position
+									</th>
+									<th scope="col" class="px-6 py-3 pl-10">
+										Status
+									</th>
+									<th scope="col" class="px-6 py-3 text-center">
+										Action
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="account : ${accounts}"
+									class="font-semibold h-16 text-default last:border-b-0 bg-white border-b border-gray-700 hover:bg-gray-200">
+									<td class="w-4 p-4">
+										<div class="flex items-center">
+											<input id="checkbox" type="checkbox" th:value="${account.id}"
+												class="w-4 h-4 text-blue-600 bg-white border-gray-600 rounded focus:ring-blue-500 ring-offset-gray-800 focus:ring-offset-gray-800 focus:ring ">
+											<label for="checkbox" class="sr-only">checkbox</label>
+										</div>
+									</td>
+									<td class="flex items-center px-6 py-4 whitespace-nowrap">
+										<img class="bg-gray-200 w-10 h-10 rounded-full ring ring-blue-800"
+											th:src="${#strings.isEmpty(imageUrl) ? '/resources/img/user.png' : imageUrl}"
+											alt="Jese image">
+										<div class="pl-3">
+											<div th:text="${account.firstName} + ' ' + ${account.lastName}" class="">
+											</div>
+											<div th:text="${account.email}" class="font-normal text-gray-500"></div>
+										</div>
+									</td>
+									<td th:text="${account.jobProfileInfo.jobTitle}" class="px-6 py-4"></td>
+									<td class="px-6 py-4">
+										<div class="flex items-center"
+											th:if="${account.attendance != null and !account.attendance.isEmpty() && account.attendance[account.attendance.size() - 1].checkInTime != null && account.attendance[account.attendance.size() - 1].checkInTime.toLocalDate() == T(java.time.LocalDate).now() && account.attendance[account.attendance.size() - 1].status == 'Check In'}">
+											<div class="h-2.5 w-2.5 rounded-full bg-green-500 mr-2"></div><span
+												th:text="${account.attendance != null and !account.attendance.isEmpty() ? account.attendance[account.attendance.size() - 1].status : 'Online'}"></span>
+										</div>
+										<div class="flex items-center"
+											th:unless="${account.attendance != null and !account.attendance.isEmpty() && account.attendance[account.attendance.size() - 1].checkInTime != null && account.attendance[account.attendance.size() - 1].checkInTime.toLocalDate() == T(java.time.LocalDate).now() && account.attendance[account.attendance.size() - 1].status == 'Check In'}">
+											<div class="h-2.5 w-2.5 rounded-full bg-red-500 mr-2"></div><span
+												th:text="${account.attendance != null and !account.attendance.isEmpty() ? account.attendance[account.attendance.size() - 1].status : 'Offline'}"></span>
+										</div>
+									</td>
+									<td class="px-6 py-4 text-center">
+										<a th:href="@{/admin/edit-employee(id=${account.id})}" href="#" type="button"
+											class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div th:if="${totalPages > 1}">
+						<div class="mt-6 flex flex-wrap justify-between text-center">
+							<div class="w-1/10 pe-2">
+								Total Employees: [[${totalItems}]]
+							</div>
+							<div class="flex">
+								<div class="w-1/10 pe-2">
+									<a th:if="${currentPage > 1}" th:href="@{'/admin/employee/1'}"><i
+											class='bx bx-chevrons-left bx-sm'></i></a>
+									<span class="text-gray-400" th:unless="${currentPage > 1}"><i
+											class='bx bx-chevrons-left bx-sm'></i></span>
+								</div>
+								<div class="w-1/10 px-2">
+									<a th:if="${currentPage > 1}" th:href="@{'/admin/employee/' + ${currentPage - 1}}"><i
+											class='bx bx-chevron-left bx-sm'></i></a>
+									<span class="text-gray-400" th:unless="${currentPage > 1}"><i
+											class='bx bx-chevron-left bx-sm'></i></span>
+								</div>
+								<div class="flex w-2/10 pe-2">
+									<div class="text-center w-full" th:each="i: ${#numbers.sequence(1, totalPages)}">
+										<a class="px-2 block w-full text-center" th:if="${currentPage != i}"
+											th:href="@{'/admin/employee/' + ${i} + ${keyword !=null ? '?keyword=' + keyword : ''}}">[[${i}]]</a>
+										<span th:unless="${currentPage != i}"
+											class="px-2 block w-full text-center bg-gray-400 rounded-full">[[${i}]]</span>
+										&nbsp; &nbsp;
+									</div>
+								</div>
+								<div class="w-1/10 pe-2">
+									<a th:if="${currentPage < totalPages}" th:href="@{'/admin/employee/' + ${currentPage + 1}}"><i
+											class='bx bx-chevron-right bx-sm'></i></a>
+									<span class="text-gray-400" th:unless="${currentPage < totalPages}"><i
+											class='bx bx-chevron-right bx-sm'></i></span>
+								</div>
+
+								<div class="w-1/10 pe-2">
+									<a th:if="${currentPage < totalPages}" th:href="@{'/admin/employee/' + ${totalPages}}"><i
+											class='bx bx-chevrons-right bx-sm'></i></a>
+									<span class="text-gray-400" th:unless="${currentPage < totalPages}"><i
+											class='bx bx-chevrons-right bx-sm'></i></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<script th:inline="javascript">
+				/*<![CDATA[*/
+				var accounts = /*[[${accounts}]]*/ 'default';
+				console.log("accounts : ", accounts);
+				accounts.forEach((account)=>{
+					console.log("Account : ", account);
+				})
+  /*]]>*/
+			</script>
+			<script th:src="@{/resources/js/employee.js}"></script>
+	</main>
+</body>
+
+</html>

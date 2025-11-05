@@ -1,0 +1,40 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Sign Up</title>
+</head>
+
+<body>
+	<main role="main">
+		<section class="container d-flex h-75 justify-content-center align-items-center" layout:fragment="content">
+			<div class="card w-50 bg-info">
+				<div class="card-body">
+					<h4 class="card-title"><i class="fa fa-user-plus"></i>Sign Up</h4>
+					<form action="">
+						<div class="form-group">
+							<label for="fname">Email</label>
+							<input id="fname" type="text" class="form-control" placeholder="Enter Frist Name">
+						</div>
+						<div class="form-group">
+							<label for="lname">Email</label>
+							<input id="lname" type="text" class="form-control" placeholder="Enter Last Name">
+						</div>
+						<div class="form-group">
+							<label for="email">Email</label>
+							<input id="email" type="text" class="form-control" placeholder="Enter Email">
+						</div>
+						<div class="form-group">
+							<label for="password">Password</label>
+							<input id="password" type="password" class="form-control" placeholder="Enter Email">
+						</div>
+						<button class="btn btn-info" type="submit">Sign Up</button>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+</body>
+
+</html>

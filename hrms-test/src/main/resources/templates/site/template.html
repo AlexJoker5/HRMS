@@ -1,0 +1,89 @@
+<!DOCTYPE HTML>
+<html th:fragment="main(content)" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="_csrf" th:content="${_csrf.token}">
+	<meta name="_csrf_header" th:content="${_csrf.headerName}">
+	<title th:text="${#strings.isEmpty(pageTitle) ? 'Care HR' : pageTitle }">HRMS</title>
+	<link rel="icon" th:href="@{/resources/img/careHR.png}" type="image/png">
+	
+	<script th:src="@{/resources/js/jquery.min.js}"></script>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" th:href="@{/resources/css/style.css}">
+	</link>
+	<link rel="stylesheet" th:href="@{/resources/css/tailwind.config.css}">
+	</link>
+	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.5/flowbite.min.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div th:replace="~{fragments/sidebar.html :: sidebar}"></div>
+	<section class="home-section ml-78 bg-body min-h-screen transition-all duration-500 z-20">
+		<div th:replace="~{fragments/navbar.html :: navigation}"></div>
+		<div th:replace="~{fragments/main.html :: main(${content})}"></div>
+	</section>
+
+	<div id="popup-modal" tabindex="-1"
+		class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+		<div class="relative w-full max-w-md max-h-full">
+			<div class="relative bg-system rounded-lg shadow">
+				<button type="button"
+					class="stopTimeInterval absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white"
+					data-modal-hide="popup-modal">
+					<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+						xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd"
+							d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+							clip-rule="evenodd"></path>
+					</svg>
+					<span class="sr-only">Close modal</span>
+				</button>
+				<div class="p-6 text-center">
+					<svg aria-hidden="true" class="mx-auto mb-4 text-gray-400 w-14 h-14 dark:text-gray-200" fill="none"
+						stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+							d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+					</svg>
+					<h3 th:if="${auth.attendance.isEmpty() || auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}" 
+						id="checkedQuestion"
+						class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">Are you
+						going to check in now?<br></span></h3>
+					<h3 th:unless="${auth.attendance.isEmpty() || auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}" 
+						id="checkedQuestion"
+						class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">Are you
+						going to check Out now?<br></span></h3>
+					<button th:if="${auth.attendance.isEmpty() || auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}" data-modal-hide="popup-modal" type="button" id="checkedInBtn"
+						class="border border-white text-white bg-system hover:bg-sky-700 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">Check
+						In</button>
+					<button th:unless="${auth.attendance.isEmpty() || auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}" data-modal-hide="popup-modal" type="button" id="checkedOutBtn"
+						class="border border-white text-white bg-system hover:bg-sky-700 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">Check
+						Out</button>
+					<button data-modal-hide="popup-modal" type="button"
+						class="stopTimeInterval text-system bg-white hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-system focus:z-10">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--<script th:inline="javascript">
+		/*<![CDATA[*/
+		var id = /*[[${auth.id}]]*/ 'default';
+		var auth = /*[[${auth}]]*/ 'default';
+		console.log("ID: ", id);
+		console.log("Auth : ", auth);
+  /*]]>*/
+	</script> -->
+	
+	
+	<script th:src="@{/resources/js/tailwind.config.js}"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.5/flowbite.min.js"></script>
+	<script th:src="@{/resources/js/script.js}"></script>
+</body>
+
+</html>

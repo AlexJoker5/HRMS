@@ -1,0 +1,122 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{site/template :: main(~{::main})}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Home</title>
+</head>
+
+<body>
+	<main role="main" th:fragment="content">
+		<div class="mt-14">
+			<div class="p-4 bg-slate-300">
+				<h1 class="text-default text-2xl py-2 ps-5 font-semibold">Leave Request Information</h1>
+			</div>
+			<div class="md:container px-10 p-4">
+				<form th:object="${leaveRequest}" th:action="@{/admin/update-leave-form}" method="post">
+					<div class="flex justify-start pb-3">
+						<h1 class="text-default text-lg my-3">Requested by <span
+								th:text="${account.firstName + ' ' + account.lastName}"></span></h1>
+					</div>
+					<div class="hidden col-3 form-group mt-1 mb-1">
+						<span>ID</span>
+						<input readonly name="leaveRequestId" th:field="*{id}" class="form-control " />
+					</div>
+					<div class="grid md:grid-cols-2 md:gap-6">
+						<div class="relative z-0 w-full mb-6 group">
+							<input type="text" id="leaveTitle" autocomplete="off" th:field="*{leaveTitle}" readonly
+								class="block py-2.5 px-0 w-full text-sm text-gray-500 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+								placeholder=" " />
+							<label for="leaveTitle"
+								class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Leave
+								Title</label>
+						</div>
+						<div class="relative z-0 w-full mb-6 group">
+							<select id="leaveType" name="leaveType" th:field="*{leaveType}" readonly
+								class="w-full flex justify-start block bg-transparent border-0 border-b-2 border-gray-300 focus:ring-0 focus:border-gray-300 text-gray-500 hover:text-3 font-medium text-sm py-2.5 items-center">
+								<option value="" selected>Leave Request Type</option>
+								<option th:selected="${leaveType == 'Unpaid Leave'}" th:text="'Unpaid Leave'"
+									th:value="'Unpaid Leave'"></option>
+								<option th:selected="${leaveType == 'Paid Leave'}" th:text="'Paid Leave'"
+									th:value="'Paid Leave'"></option>
+								<option th:selected="${leaveType == 'Sick Leave'}" th:text="'Sick Leave'"
+									th:value="'Sick Leave'"></option>
+								<option th:selected="${leaveType == 'Compensatory Leave'}"
+									th:text="'Compensatory Leave'" th:value="'Compensatory Leave'"></option>
+							</select>
+						</div>
+					</div>
+					<div class="grid mb-2 md:grid-cols-2 md:gap-6">
+						<div class="relative z-0 w-full mb-6 group">
+							<div class="relative h-full">
+								<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+									<svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor"
+										viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd"
+											d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+											clip-rule="evenodd"></path>
+									</svg>
+								</div>
+								<input id="startDate" name="startDate" th:field="*{startDate}" autocomplete="off"
+									datepicker datepicker-autohide type="text" datepicker-format="dd-mm-yyyy" readonly
+									class="h-full bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-300 text-gray-500 text-sm focus:ring-0 block w-full pl-10 p-2.5  "
+									placeholder="Select Start Date">
+							</div>
+						</div>
+						<div class="relative z-0 w-full mb-6 group">
+							<div class="relative h-full">
+								<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+									<svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor"
+										viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd"
+											d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+											clip-rule="evenodd"></path>
+									</svg>
+								</div>
+								<input id="endDate" name="endDate" th:field="*{endDate}" autocomplete="off" datepicker
+									datepicker-autohide type="text" datepicker-format="dd-mm-yyyy" readonly
+									class="h-full bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-300 text-gray-500 text-sm focus:ring-0 block w-full pl-10 p-2.5  "
+									placeholder="Select Start Date">
+							</div>
+						</div>
+					</div>
+					<div class="relative z-0 w-full mb-8 group">
+						<input type="text" name="reasonForLeave" id="reasonForLeave" autocomplete="off"
+							th:field="*{reasonForLeave}"
+							class="block py-2.5 px-0 w-full text-sm text-gray-500 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+							placeholder=" " readonly />
+						<label for="reasonForLeave"
+							class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600  peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Reason
+							for leave</label>
+					</div>
+					<div class="relative z-0 w-full mb-6 group">
+						<input type="number" name="partialDayHours" id="partialDayHours" autocomplete="off"
+							th:field="*{partialDayHours}" readonly
+							class="block py-2.5 px-0 w-full text-sm text-gray-500 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+							placeholder=" " />
+						<label for="partialDayHours"
+							class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Number
+							of Hours</label>
+					</div>
+					<div class="relative z-0 w-full mb-6 group">
+						<input type="text" id="commentByHR" autocomplete="off" th:field="*{commentByHR}" required
+							class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-gray-300 peer"
+							placeholder=" " />
+						<label for="commentByHR"
+							class="peer-focus:font-medium absolute text-sm text-gray-900 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Comment</label>
+					</div>
+					<div class="flex justify-end">
+						<button type="submit" id="action" name="action" th:value="reject" value="reject"
+							class="text-white mt-5 me-3 bg-red-800 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">Reject</button>
+						<button type="submit" id="action" name="action" th:value="approve" value="approve"
+							class="text-white mt-5 bg-system hover:bg-sky-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">Approve</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<script th:src="@{/resources/js/leave-request-form.js}"></script>
+	</main>
+</body>
+
+</html>

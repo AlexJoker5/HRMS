@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+	<div th:fragment="sidebar" class="sidebar open">
+		<div class="logo_details">
+			<i class="bx bxl-audible icon"></i>
+			<div class="logo_name">Care HR</div>
+			<i class="bx bx-menu" id="btn"></i>
+		</div>
+		<ul class="nav-list">
+			<li>
+				<a th:href="${#authorization.expression('hasAnyRole(''EMPLOYEE'',''HR'',''ADMIN'')') ? '/home' : '/'}">
+					<i class="bx bx-grid-alt"></i>
+					<span class="link_name">Dashboard</span>
+				</a>
+				<span class="tooltip">Dashboard</span>
+			</li>
+			<!--<li sec:authorize="hasAnyRole('EMPLOYEE','HR','ADMIN')">
+				<a href="#">
+					<i class="bx bx-chat"></i>
+					<span class="link_name">Message</span>
+				</a>
+				<span class="tooltip">Message</span>
+			</li>-->
+			<li sec:authorize="hasAnyRole('ADMIN')">
+				<a href="#" th:href="@{/admin/department}">
+					<i class='bx bx-cube'></i>
+					<span class="link_name">Department</span>
+				</a>
+				<span class="tooltip">Department</span>
+			</li>
+
+			<li sec:authorize="hasAnyRole('HR','ADMIN')">
+				<a href="#" th:href="@{/admin/employee}">
+					<i class='bx bx-user'></i>
+					<span class="link_name">Employee</span>
+				</a>
+				<span class="tooltip">Employee</span>
+			</li>
+			<li class="hidden" sec:authorize="hasAnyRole('EMPLOYEE','HR','ADMIN')">
+				<a href="#">
+					<i class='bx bx-calendar-event'></i>
+					<span class="link_name">Events</span>
+				</a>
+				<span class="tooltip">Events</span>
+			</li>
+			<li sec:authorize="hasAnyRole('EMPLOYEE','HR','ADMIN')" class="hidden">
+				<a class="cursor-pointer" herf="#" id="leaveDropdown">
+					<i class='bx bx-calendar-x'></i><span class="link_name">Leave</span>
+				</a>
+				<span class="tooltip">Leave</span>
+				<ul id="leaveDropdownList" class="hidden py-2 space-y-2">
+					<li sec:authorize="hasAnyRole('HR','ADMIN')">
+						<a href="#" th:href="@{/admin/leave-requests}"
+							class="dropdownMenu flex items-center w-full p-2 text-white transition duration-75 rounded-lg pl-11 group "><span class="dropdownMenuText pl-4">Leave
+								Requests</span></a>
+					</li>
+					<li>
+						<a href="#" th:href="@{/em/leave-request}"
+							class="dropdownMenu flex items-center w-full p-2 text-white transition duration-75 rounded-lg pl-11 group "><span class="dropdownMenuText pl-4">Leave
+								Request</span></a>
+					</li>
+					<li>
+						<a href="#" th:href="@{/em/leave-request}"
+							class="dropdownMenu flex items-center p-2 text-white transition duration-75 rounded-lg pl-11 group "><span class="dropdownMenuText pl-4">Leave
+								Request</span></a>
+					</li>
+				</ul>
+			</li>
+			<li sec:authorize="hasAnyRole('EMPLOYEE','HR','ADMIN')">
+				<a class="cursor-pointer" th:href="@{/leave-requests}" herf="#" id="leaveDropdown">
+					<i class='bx bx-calendar-x'></i><span class="link_name">Leave Requests</span>
+				</a>
+			<li class="hidden" sec:authorize="hasAnyRole('EMPLOYEE','HR','ADMIN')">
+				<a href="#">
+					<i class='bx bx-chalkboard'></i>
+					<span class="link_name">Projects</span>
+				</a>
+				<span class="tooltip">Projects</span>
+			</li>
+			<li class="hidden" sec:authorize="hasAnyRole('HR','ADMIN')">
+				<a href="#">
+					<i class='bx bxs-credit-card'></i>
+					<span class="link_name">Payroll</span>
+				</a>
+				<span class="tooltip">Payroll</span>
+			</li>
+			<li class="profile" sec:authorize="isAuthenticated()">
+				<div class="profile_details">
+					<img th:src="${#strings.isEmpty(imageUrl) ? '/resources/img/user.png' : imageUrl}"
+						class="bg-gray-200 w-8 h-8 rounded-full ring ring-blue-300" alt="profile image">
+					<div class="profile_content">
+						<div th:text="${auth != null ? auth.getFullname() : 'No Name'}" class="text-sm text-white">
+						</div>
+						<div th:text="${#strings.substring(#strings.replace(#strings.replace(#authentication.principal.authorities, '[', ''), ']', ''), 5)}"
+							class="text-base text-white"></div>
+					</div>
+				</div>
+				<a id="log_out" href="#" th:href="@{/logout}"><i id="logoutLogo" class="bx bx-log-out"></i></a>
+			</li>
+			<li class="profile" sec:authorize="isAnonymous()">
+				<a href="#" th:href="@{/login}" class="flex items-center p-2 text-white rounded-lg hover:text-gray-800">
+					<svg aria-hidden="true" class="flex-shrink-0 text-white w-6 h-6 duration-75 " fill="currentColor"
+						viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd"
+							d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"
+							clip-rule="evenodd"></path>
+					</svg>
+					<span class="flex-1 ml-3 whitespace-nowrap">Log In</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+</body>
+
+</html>

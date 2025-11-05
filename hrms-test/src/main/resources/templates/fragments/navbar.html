@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+	<nav th:fragment="navigation" class="border-l-2 border-white fixed top-0 z-50 w-full bg-default h-14 ">
+		<div class="px-3 py-3 lg:px-5 lg:pl-3 h-full">
+			<div class="flex justify-end mr-20" sec:authorize="isAuthenticated()">
+				<div class="flex items-center">
+					<div class="flex items-center ml-3">
+						<div>
+							<button type="button"
+								class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+								aria-expanded="false" data-dropdown-toggle="dropdown-user">
+								<span class="sr-only">Open user menu</span>
+								<img th:src="${#strings.isEmpty(imageUrl) ? '/resources/img/user.png' : imageUrl}"
+									class="bg-gray-200 w-8 h-8 rounded-full ring ring-blue-300" alt="profile image">
+							</button>
+						</div>
+						<div class="z-50 mr-16 hidden my-4 text-base list-none divide-y divide-gray-100 rounded shadow bg-default"
+							id="dropdown-user">
+							<div class="px-4 py-3" role="none">
+								<p th:text="${auth != null ? auth.getFullname() : 'No Name'}" class="text-sm text-gray-900 dark:text-white" role="none"></p>
+								<p th:text="${#authentication.principal.username}" class="text-sm font-medium text-gray-900 truncate dark:text-gray-300" role="none"></p>
+							</div>
+							<ul class="py-1" role="none">
+								<li>
+									<a href="#"
+										class="block px-4 py-2 text-sm hover:bg-white hover:text-default text-gray-300  "
+										role="menuitem">Dashboard</a>
+								</li>
+								<li>
+									<a href="#"
+										class="block px-4 py-2 text-sm hover:bg-white hover:text-default text-gray-300  "
+										role="menuitem">Settings</a>
+								</li>
+								<li>
+									<button href="#" data-modal-target="popup-modal" data-modal-toggle="popup-modal"
+										type="button" id="checkInBtn"
+										th:if="${auth.attendance.isEmpty() or auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}"
+										class="w-full text-left px-4 py-2 text-sm hover:bg-white hover:text-default text-gray-300  "
+										role="menuitem">Check In</button>
+									<button href="#" data-modal-target="popup-modal" data-modal-toggle="popup-modal"
+										type="button" id="checkInBtn"
+										th:unless="${auth.attendance.isEmpty() or auth.attendance[auth.attendance.size() - 1].checkInTime == null && auth.attendance[auth.attendance.size() - 1].status != 'Check In'}"
+										class="w-full text-left px-4 py-2 text-sm hover:bg-white hover:text-default text-gray-300  "
+										role="menuitem">Check Out</button>
+								</li>
+								<li>
+									<a href="#" th:href="@{/logout}"
+										class="block px-4 py-2 text-sm hover:bg-white hover:text-default text-gray-300 "
+										role="menuitem">Sign out</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="flex justify-end mr-20 h-full " sec:authorize="isAnonymous()">
+				<a href="#" th:href="@{/login}" class="flex text-sm items-center text-white hover:text-sky-400">Log
+					in</a>
+			</div>
+		</div>
+	</nav>
+
+</body>
+
+</html>
